@@ -1,0 +1,477 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.dashboard {
+    padding: 10px 0 30px;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #173b68, #2879b9);
+    color: white;
+    padding: 30px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(23,59,104,0.15);
+}
+
+.welcome h2 {
+    color: white;
+    margin-top: 0;
+    font-size: 27px;
+}
+
+.welcome p {
+    color: #e1efff;
+    margin-bottom: 0;
+}
+
+.section-title {
+    color: #173b68;
+    margin: 28px 0 16px;
+    font-size: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    border: 1px solid #e9eef5;
+    transition: 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.09);
+}
+
+.stat-icon {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.stat-card h3 {
+    font-size: 29px;
+    color: #173b68;
+    margin: 5px 0;
+}
+
+.stat-card p {
+    color: #718096;
+    margin: 0;
+    font-size: 14px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.dashboard-panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e9eef5;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+    margin-bottom: 20px;
+}
+
+.dashboard-panel h3 {
+    color: #173b68;
+    margin-top: 0;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #edf0f5;
+    text-align: left;
+    font-size: 14px;
+}
+
+.data-table th {
+    color: #52677f;
+    background: #f4f7fb;
+}
+
+.data-table td {
+    color: #405064;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.pending {
+    background: #fff1d6;
+    color: #a66a00;
+}
+
+.completed {
+    background: #dff5e8;
+    color: #187344;
+}
+
+.progress {
+    background: #e1edff;
+    color: #245da5;
+}
+
+.insight-item {
+    padding: 14px;
+    background: #f5f8fc;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border-left: 4px solid #2879b9;
+}
+
+.insight-item strong {
+    color: #173b68;
+}
+
+.insight-item p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.quick-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.quick-link {
+    display: block;
+    padding: 19px;
+    background: #f3f7fc;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #173b68;
+    text-align: center;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.quick-link:hover {
+    background: #e1edff;
+    color: #1769aa;
+}
+
+.quick-link span {
+    display: block;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #8492a6;
+}
+
+@media(max-width: 800px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-links {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 20px;
+    }
+}
+</style>
+
+
+<div class="container dashboard">
+
+    <!-- WELCOME SECTION -->
+
+    <div class="welcome">
+
+        <h2>Welcome, {{ session.get('name', 'User') }}! 👋</h2>
+
+        <p>
+            Welcome to EduConnect AI – Smart Parent Communication
+            and Student Support Management System.
+        </p>
+
+        <p style="margin-top:12px;">
+            Logged in as:
+            <strong>{{ session.get('role', '').title() }}</strong>
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <h3 class="section-title">📊 Overall Statistics</h3>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">🎓</div>
+            <h3>{{ stats.students }}</h3>
+            <p>Total Students</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">👨‍👩‍👧</div>
+            <h3>{{ stats.parents }}</h3>
+            <p>Registered Parents</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">👩‍🏫</div>
+            <h3>{{ stats.teachers }}</h3>
+            <p>Active Teachers</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🤝</div>
+            <h3>{{ stats.volunteers }}</h3>
+            <p>Approved Volunteers</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📵</div>
+            <h3>{{ stats.offline }}</h3>
+            <p>Parents Requiring Offline Support</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <h3>{{ stats.pending }}</h3>
+            <p>Pending Follow-up Tasks</p>
+        </div>
+
+    </div>
+
+
+    <!-- COMMUNICATION INSIGHTS -->
+
+    <h3 class="section-title">💡 Parent Communication Insights</h3>
+
+    <div class="dashboard-panel">
+
+        <h3>Recommended Communication Methods</h3>
+
+        {% for item in analysis %}
+
+        <div class="insight-item">
+
+            <strong>{{ item.recommended_method }}</strong>
+
+            <p>
+                {{ item.total }} parent(s) recommended
+                for this communication method.
+            </p>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            No parent communication data available yet.
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- RECENT TASKS -->
+
+    <h3 class="section-title">📌 Recent Follow-up Activities</h3>
+
+    <div class="dashboard-panel">
+
+        <h3>Latest Tasks</h3>
+
+        <div style="overflow-x:auto;">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Task Type</th>
+                        <th>Assigned To</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for task in recent %}
+
+                    <tr>
+
+                        <td>{{ task.student_name }}</td>
+
+                        <td>{{ task.task_type }}</td>
+
+                        <td>{{ task.assignee or 'Not Assigned' }}</td>
+
+                        <td>
+
+                            {% if task.status == 'completed' %}
+
+                                <span class="status completed">
+                                    Completed
+                                </span>
+
+                            {% elif task.status == 'in_progress' %}
+
+                                <span class="status progress">
+                                    In Progress
+                                </span>
+
+                            {% else %}
+
+                                <span class="status pending">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty">
+                            No recent activities available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACCESS -->
+
+    <h3 class="section-title">⚡ Quick Access</h3>
+
+    <div class="quick-links">
+
+        {% if session.get('role') == 'admin' %}
+
+        <a href="{{ url_for('admin_ai') }}" class="quick-link">
+            <span>✦</span>
+            AI Admin Assistant
+        </a>
+
+        <a href="{{ url_for('students') }}" class="quick-link">
+            <span>🎓</span>
+            Manage Students
+        </a>
+
+        <a href="{{ url_for('parents') }}" class="quick-link">
+            <span>👨‍👩‍👧</span>
+            Parent Profiles
+        </a>
+
+        <a href="{{ url_for('volunteers') }}" class="quick-link">
+            <span>🤝</span>
+            Volunteers
+        </a>
+
+        <a href="{{ url_for('physical_support') }}" class="quick-link">
+            <span>🩺</span>
+            Physical Support
+        </a>
+
+        <a href="{{ url_for('tasks') }}" class="quick-link">
+            <span>📋</span>
+            Assign Tasks
+        </a>
+
+        <a href="{{ url_for('reports') }}" class="quick-link">
+            <span>📈</span>
+            View Reports
+        </a>
+
+        {% elif session.get('role') == 'teacher' %}
+
+        <a href="{{ url_for('students') }}" class="quick-link">
+            <span>🎓</span>
+            My Students
+        </a>
+
+        <a href="{{ url_for('physical_support') }}" class="quick-link">
+            <span>🤝</span>
+            Physical Support
+        </a>
+
+        <a href="{{ url_for('tasks') }}" class="quick-link">
+            <span>📋</span>
+            Follow-up Tasks
+        </a>
+
+        {% elif session.get('role') == 'volunteer' %}
+
+        <a href="{{ url_for('tasks') }}" class="quick-link">
+            <span>🤝</span>
+            My Support Tasks
+        </a>
+
+        {% endif %}
+
+        <a href="{{ url_for('notices') }}" class="quick-link">
+            <span>📢</span>
+            Notices
+        </a>
+
+        <a href="{{ url_for('history') }}" class="quick-link">
+            <span>📖</span>
+            Communication History
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

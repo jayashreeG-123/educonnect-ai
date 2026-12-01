@@ -1,0 +1,101 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>My Physical Support Students</h2>
+
+    <p class="text-muted">
+        View and manage students assigned to you by the Admin.
+    </p>
+
+    <div class="panel">
+        <h4>My Assignments</h4>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Section</th>
+                    <th>Support Details</th>
+                    <th>Task Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for v in tasks %}
+                <tr>
+                    <td>{{ v.student_name }}</td>
+                    <td>{{ v.class_name }}</td>
+                    <td>{{ v.section or '-' }}</td>
+                    <td>{{ v.details or 'Physical support / home visit' }}</td>
+
+                    <td>
+                        {% if v.assignment_status == 'completed' %}
+                            <span class="text-success">Completed</span>
+                        {% elif v.assignment_status == 'in_progress' %}
+                            <span class="text-primary">In Progress</span>
+                        {% else %}
+                            <span class="text-warning">Assigned</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if v.assignment_status != 'completed' %}
+                        <form method="POST"
+                              action="{{ url_for('update_volunteer_assignment',
+                                      assignment_id=v.assignment_id) }}">
+
+                            <select name="status" class="form-control" required>
+                                <option value="assigned"
+                                    {% if v.assignment_status == 'assigned' %}selected{% endif %}>
+                                    Assigned
+                                </option>
+
+                                <option value="in_progress"
+                                    {% if v.assignment_status == 'in_progress' %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="completed">
+                                    Completed
+                                </option>
+                            </select>
+
+                            <br>
+
+                            <textarea name="remarks"
+                                      class="form-control"
+                                      placeholder="Enter completion remarks"></textarea>
+
+                            <br>
+
+                            <button type="submit" class="btn btn-success">
+                                Update Status
+                            </button>
+                        </form>
+                        {% else %}
+                            <span class="text-success">Task Completed</span>
+                            <p>{{ v.completion_notes or '' }}</p>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center">
+                        No physical-support students have been assigned to you yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

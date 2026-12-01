@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block content %}<div class="auth-card"><h2>Initial admin setup</h2><p class="text-muted">Create the first school administrator account.</p>
+<form method="post"><label>Name</label><input class="form-control mb-2" name="name" required><label>Email</label><input class="form-control mb-2" type="email" name="email" required><label>Password (minimum 8 characters)</label><input class="form-control mb-3" type="password" name="password" minlength="8" required><button class="btn btn-primary w-100">Create admin</button></form></div>{% endblock %}

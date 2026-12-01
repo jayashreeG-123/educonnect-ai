@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="auth-card"><h2>Create account</h2><form method="post">
+<label>Full name</label><input class="form-control mb-2" name="name" required>
+<label>Email</label><input class="form-control mb-2" type="email" name="email" required>
+<label>Password</label><input class="form-control mb-2" type="password" name="password" minlength="8" required>
+<label>Account type</label><select class="form-select mb-3" name="role"><option value="teacher">Teacher</option><option value="volunteer">Volunteer</option></select>
+<button class="btn btn-primary w-100">Register</button></form></div>{% endblock %}

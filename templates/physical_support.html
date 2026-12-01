@@ -1,0 +1,177 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Physical Support Management</h2>
+
+    <p class="text-muted">
+        Manage student physical-support requirements and home visits.
+    </p>
+
+    {% if session.get('role') in ['admin', 'teacher'] %}
+
+    <div class="panel">
+
+        <h4>Submit Physical Support Request</h4>
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label>Select Student</label>
+
+                <select name="student_id"
+                        class="form-control"
+                        required>
+
+                    <option value="">Choose Student</option>
+
+                    {% for s in students %}
+
+                    <option value="{{ s.id }}">
+                        {{ s.student_name }} - {{ s.class_name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <br>
+
+            <div class="form-group">
+
+                <label>Support Required / Reason</label>
+
+                <textarea name="details"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Describe why the student needs physical support..."
+                          required></textarea>
+
+            </div>
+
+            <br>
+
+            <button type="submit" class="btn btn-primary">
+                Submit Request
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+
+    <div class="panel">
+
+        <h4>Physical Support Requests</h4>
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+                    <th>Student</th>
+                    <th>Class</th>
+                    <th>Support Details</th>
+                    <th>Status</th>
+
+                    {% if session.get('role') == 'admin' %}
+                    <th>Requested By</th>
+                    <th>Action</th>
+                    {% endif %}
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for r in requests %}
+
+                <tr>
+
+                    <td>{{ r.student_name }}</td>
+
+                    <td>{{ r.class_name }}</td>
+
+                    <td>{{ r.details or '-' }}</td>
+
+                    <td>
+                        {% if r.status == 'approved' %}
+                            <span class="text-success">Approved</span>
+                        {% elif r.status == 'rejected' %}
+                            <span class="text-danger">Rejected</span>
+                        {% else %}
+                            <span class="text-warning">Pending</span>
+                        {% endif %}
+                    </td>
+
+                    {% if session.get('role') == 'admin' %}
+
+                    <td>{{ r.requester or '-' }}</td>
+
+                    <td>
+
+                        {% if r.status == 'pending' %}
+
+                        <form method="POST"
+                        action="{{ url_for('update_physical_support',
+                        request_id=r.id, action='approved') }}">
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                Approve
+                            </button>
+
+                        </form>
+
+                        <br>
+
+                        <form method="POST"
+                        action="{{ url_for('update_physical_support',
+                        request_id=r.id, action='rejected') }}">
+
+                            <button type="submit"
+                                    class="btn btn-danger">
+                                Reject
+                            </button>
+
+                        </form>
+
+                        {% else %}
+
+                        {{ r.status }}
+
+                        {% endif %}
+
+                    </td>
+
+                    {% endif %}
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6" class="text-center">
+                        No physical-support requests available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

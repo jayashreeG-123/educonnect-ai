@@ -1,0 +1,100 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Volunteer Management</h2>
+
+    <p class="text-muted">
+        Review and approve volunteer registrations.
+    </p>
+
+    <div class="panel">
+
+        <h4>Registered Volunteers</h4>
+
+        <table class="table">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Registration Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for v in volunteers %}
+
+                <tr>
+
+                    <td>{{ v.name }}</td>
+
+                    <td>{{ v.email }}</td>
+
+                    <td>{{ v.created_at }}</td>
+
+                    <td>
+                        {% if v.status == 'active' %}
+                            <span class="text-success">Approved</span>
+                        {% elif v.status == 'pending' %}
+                            <span class="text-warning">Pending</span>
+                        {% else %}
+                            {{ v.status }}
+                        {% endif %}
+                    </td>
+
+                    <td>
+
+                        {% if v.status == 'pending' %}
+
+                        <form method="POST"
+                        action="{{ url_for('approve_volunteer', user_id=v.id) }}">
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                Approve Volunteer
+                            </button>
+
+                        </form>
+
+                        {% elif v.status == 'active' %}
+
+                        <span class="text-success">
+                            Approved
+                        </span>
+
+                        {% else %}
+
+                        Not active
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="text-center">
+                        No volunteers registered yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,271 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Task Management</h2>
+
+    <p class="text-muted">
+        Assign follow-up tasks to teachers and volunteers.
+    </p>
+
+
+    {% if can_assign %}
+
+    <div class="panel">
+
+        <h4>Assign New Task</h4>
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label>Select Student</label>
+
+                <select name="student_id"
+                        class="form-control"
+                        required>
+
+                    <option value="">Choose Student</option>
+
+                    {% for s in students %}
+
+                    <option value="{{ s.id }}">
+                        {{ s.student_name }} - {{ s.class_name }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <br>
+
+            <div class="form-group">
+
+                <label>Assign To</label>
+
+                <select name="assigned_to"
+                        class="form-control"
+                        required>
+
+                    <option value="">Select Staff Member</option>
+
+                    {% for person in staff %}
+
+                    <option value="{{ person.id }}">
+                        {{ person.name }} ({{ person.role }})
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <br>
+
+            <div class="form-group">
+
+                <label>Task Type</label>
+
+                <select name="task_type"
+                        class="form-control"
+                        required>
+
+                    <option value="">Choose Task Type</option>
+
+                    <option value="home_visit">
+                        Physical Support / Home Visit
+                    </option>
+
+                    <option value="follow_up">
+                        Student Follow-up
+                    </option>
+
+                    <option value="phone_call">
+                        Parent Phone Call
+                    </option>
+
+                </select>
+
+            </div>
+
+            <br>
+
+            <div class="form-group">
+
+                <label>Task Details</label>
+
+                <textarea name="details"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Enter task instructions..."
+                          required></textarea>
+
+            </div>
+
+            <br>
+
+            <div class="form-group">
+
+                <label>Due Date</label>
+
+                <input type="date"
+                       name="due_date"
+                       class="form-control">
+
+            </div>
+
+            <br>
+
+            <button type="submit" class="btn btn-primary">
+                Assign Task
+            </button>
+
+        </form>
+
+        <p class="text-muted">
+            Note: Home visits can only be assigned to active volunteers
+            after the physical support request has been approved.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+    <div class="panel">
+
+        <h4>Task List</h4>
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+                    <th>Student</th>
+                    <th>Class</th>
+                    <th>Task Type</th>
+                    <th>Details</th>
+                    <th>Assigned To</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for t in tasks %}
+
+                <tr>
+
+                    <td>{{ t.student_name }}</td>
+
+                    <td>{{ t.class_name }}</td>
+
+                    <td>{{ t.task_type }}</td>
+
+                    <td>{{ t.details }}</td>
+
+                    <td>{{ t.assignee or 'Not assigned' }}</td>
+
+                    <td>{{ t.due_date or '-' }}</td>
+
+                    <td>
+
+                        {% if t.status == 'completed' %}
+                            <span class="text-success">Completed</span>
+                        {% elif t.status == 'in_progress' %}
+                            <span class="text-primary">In Progress</span>
+                        {% else %}
+                            <span class="text-warning">Pending</span>
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if session.get('role') == 'admin'
+                           or t.assigned_to == session.get('user_id') %}
+
+                        {% if t.status != 'completed' %}
+
+                        <form method="POST"
+                        action="{{ url_for('update_task', task_id=t.id) }}">
+
+                            <select name="status"
+                                    class="form-control">
+
+                                <option value="pending"
+                                {% if t.status == 'pending' %}selected{% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="in_progress"
+                                {% if t.status == 'in_progress' %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="completed">
+                                    Completed
+                                </option>
+
+                            </select>
+
+                            <br>
+
+                            <input type="text"
+                                   name="remarks"
+                                   class="form-control"
+                                   placeholder="Remarks">
+
+                            <br>
+
+                            <button type="submit"
+                                    class="btn btn-success">
+                                Update
+                            </button>
+
+                        </form>
+
+                        {% else %}
+
+                        Completed
+
+                        {% endif %}
+
+                        {% else %}
+
+                        -
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8" class="text-center">
+                        No tasks available.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block content %}
+<div class="container">
+  <div class="page-head"><div><span class="eyebrow">SCHOOL DIRECTORY</span><h2>Students & Parent Connections</h2><p class="text-muted">Each student is linked to a parent profile stored in MySQL.</p></div><div class="stat-pill">{{ students|length }} students shown</div></div>
+  {% if session.get('role') == 'admin' %}
+  <section class="panel"><h4>Add student</h4><form method="post" class="form-grid">
+    <div><label>Student name</label><input class="form-control" name="student_name" required></div>
+    <div><label>Class</label><input class="form-control" name="class_name" required></div>
+    <div><label>Section</label><input class="form-control" name="section"></div>
+    <div><label>Link parent</label><select class="form-control" name="parent_id"><option value="">Choose parent</option>{% for p in parents %}<option value="{{ p.id }}">{{ p.parent_name }}</option>{% endfor %}</select></div>
+    <div><label>Assigned teacher</label><select class="form-control" name="teacher_id"><option value="">Not assigned</option>{% for t in teachers %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select></div>
+    <div class="form-end"><button class="btn btn-primary">Save student</button></div>
+  </form></section>
+  {% endif %}
+  <section class="panel"><div class="table-responsive"><table class="table"><thead><tr><th>Student</th><th>Class</th><th>Parent</th><th>Phone access</th><th>Internet / WhatsApp</th><th>Language</th><th>Communication advice</th><th>Physical support</th></tr></thead><tbody>
+  {% for s in students %}<tr><td><strong>{{ s.student_name }}</strong><div class="small text-muted">ID #{{ s.id }}</div></td><td>{{ s.class_name }} {{ s.section or '' }}</td><td>{{ s.parent_name or 'Not linked' }}{% if s.phone %}<div class="small text-muted">{{ s.phone }}</div>{% endif %}</td><td>{% if s.phone_type %}<span class="tag">{{ s.phone_type|replace('_',' ')|title }}</span>{% else %}—{% endif %}</td><td>{{ s.internet_access or '—' }} / {{ s.whatsapp or '—' }}</td><td>{{ s.preferred_language or '—' }}</td><td>{{ s.recommended_method or 'Parent profile missing' }}</td><td>{% if s.support_needed %}<span class="tag tag-warn">{{ s.support_type or 'Support needed' }}</span>{% else %}<span class="tag tag-ok">No request</span>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="8" class="empty">No students found.</td></tr>{% endfor %}
+  </tbody></table></div></section>
+</div>{% endblock %}

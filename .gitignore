@@ -1,0 +1,83 @@
+
+# =================================
+# Environment variables and secrets
+# =================================
+.env
+.env.*
+!.env.example
+*.key
+secrets.json
+
+# =================================
+# Python virtual environments
+# =================================
+venv/
+.venv/
+env/
+ENV/
+
+# =================================
+# Python cache files
+# =================================
+__pycache__/
+*.py[cod]
+*.pyo
+
+# =================================
+# MySQL Workbench and database files
+# =================================
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+
+# =================================
+# Private student and parent data
+# =================================
+data/uploads/
+uploads/
+private_data/
+*.xlsx
+*.csv
+
+# =================================
+# Logs
+# =================================
+*.log
+
+# =================================
+# IDE settings
+# =================================
+.vscode/
+.idea/
+
+# =================================
+# Temporary files
+# =================================
+tempCodeRunnerFile.py
+*.tmp
+*.temp
+
+# =================================
+# Operating system files
+# =================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =================================
+# Testing and coverage
+# =================================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =================================
+# Build files
+# =================================
+build/
+dist/
+*.egg-info/

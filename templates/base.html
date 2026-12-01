@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EduConnect AI</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263238;
+        }
+
+        .navbar {
+            background: #173b68;
+            padding: 16px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar h2 {
+            color: white;
+            margin: 0;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 6px 10px;
+            font-size: 14px;
+        }
+
+        .navbar a:hover {
+            color: #8ddcff;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            overflow-x: auto;
+        }
+
+        h2 {
+            color: #173b68;
+        }
+
+        h4 {
+            color: #244c78;
+        }
+
+        .text-muted {
+            color: #777;
+        }
+
+        .text-success {
+            color: #16834a;
+        }
+
+        .text-danger {
+            color: #d93025;
+        }
+
+        .text-warning {
+            color: #bd7b00;
+        }
+
+        .text-primary {
+            color: #1769aa;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            min-width: 650px;
+        }
+
+        .table th,
+        .table td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e9ef;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .table th {
+            background: #edf3fa;
+            color: #173b68;
+        }
+
+        .table tr:hover {
+            background: #f8fbff;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccd5df;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #1769aa;
+        }
+
+        .btn-success {
+            background: #198754;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            margin: 15px auto;
+            max-width: 1200px;
+            border-radius: 6px;
+        }
+
+        .alert-success {
+            background: #d8f3e2;
+            color: #176b3a;
+        }
+
+        .alert-danger {
+            background: #fce0e0;
+            color: #a51f1f;
+        }
+
+        .alert-warning {
+            background: #fff0c2;
+            color: #805900;
+        }
+
+        .page-head { display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:18px; }
+        .eyebrow { color:#218c82; font-size:11px; letter-spacing:1.8px; font-weight:800; }
+        .ai-chip,.stat-pill { background:#e5f5f2; color:#14776e; padding:9px 14px; border-radius:999px; font-weight:700; font-size:13px; }
+        .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:14px; }
+        .stat-card { background:white; padding:18px; border-radius:12px; box-shadow:0 3px 12px rgba(0,0,0,.05); display:flex; flex-direction:column; gap:8px; }
+        .stat-card span { color:#718096; font-size:13px; } .stat-card strong { color:#173b68; font-size:28px; }
+        .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
+        .form-end { display:flex; align-items:end; }
+        .tag { display:inline-block; padding:5px 9px; border-radius:999px; background:#edf2f7; color:#435466; font-size:12px; font-weight:700; }
+        .tag-ok,.tag-low { background:#e2f5e9; color:#187343; } .tag-warn,.tag-medium { background:#fff3d5; color:#916300; } .tag-high { background:#fde7e7; color:#a22c2c; }
+        .section-title,.control-row { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+        .queue-form { display:grid; grid-template-columns:100px minmax(150px,1fr) auto; gap:6px; min-width:360px; }
+        .toggle-label { display:flex; align-items:center; gap:10px; font-weight:700; }
+        .small { font-size:12px; color:#718096; margin-top:4px; }
+        .notice-line { padding:12px 0; border-bottom:1px solid #e8edf3; }
+        .empty { text-align:center; color:#718096; padding:24px!important; }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+        /* COMMUNICATION ANALYTICS PROGRESS BARS */
+
+.progress-track {
+    width: 100%;
+    height: 14px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.channel-bar {
+    height: 100%;
+    background: #2878c8;
+    border-radius: 20px;
+    display: block;
+    transition: width 0.6s ease;
+}
+
+.status-bar {
+    height: 100%;
+    background: #16a085;
+    border-radius: 20px;
+    display: block;
+    transition: width 0.6s ease;
+}
+
+        @media(max-width: 700px) {
+
+            .navbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links a {
+                margin: 7px 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <h2>EduConnect AI</h2>
+
+        <div class="nav-links">
+
+            {% if session.get('user_id') %}
+
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            {% if session.get('role') != 'volunteer' %}
+            <a href="{{ url_for('students') }}">Students</a>
+            {% endif %}
+
+            <a href="{{ url_for('tasks') }}">
+                {% if session.get('role') == 'volunteer' %}
+                    My Support
+                {% else %}
+                    Tasks
+                {% endif %}
+            </a>
+
+            {% if session.get('role') != 'volunteer' %}
+            <a href="{{ url_for('notices') }}">Notices</a>
+            {% endif %}
+
+            {% if session.get('role') == 'admin' %}
+
+            <a href="{{ url_for('parents') }}">Parents</a>
+            <a href="{{ url_for('admin_ai') }}">AI Admin Assistant</a>
+
+            <a href="{{ url_for('volunteers') }}">
+                Volunteer Management
+            </a>
+
+            <a href="{{ url_for('physical_support') }}">
+                Physical Support
+            </a>
+
+            <a href="{{ url_for('reports') }}">
+                Reports
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                History
+            </a>
+
+            {% endif %}
+
+
+            {% if session.get('role') == 'teacher' %}
+
+            <a href="{{ url_for('physical_support') }}">
+                Physical Support
+            </a>
+
+            <a href="{{ url_for('history') }}">
+                History
+            </a>
+
+            {% endif %}
+
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+            {% else %}
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+            <a href="{{ url_for('register') }}">
+                Register
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    {% block content %}
+
+    {% endblock %}
+
+
+    <div class="footer">
+        EduConnect AI | Smart Parent Communication and Student Support
+    </div>
+
+</body>
+
+</html>
